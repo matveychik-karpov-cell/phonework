@@ -16,67 +16,103 @@ main{max-width:620px;margin:auto}.top{display:flex;align-items:center;justify-co
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}.label{font-size:12px;color:var(--muted)}.num{font-size:25px;font-weight:800;margin-top:7px;letter-spacing:-.5px}.green{color:var(--green)}.section{font-size:17px;font-weight:750;margin:22px 2px 12px}.panel{margin-top:12px}
 label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}input{width:100%;background:#0d1726;border:1px solid #30415a;border-radius:12px;color:white;padding:14px;font:inherit;outline:none}input:focus{border-color:var(--blue)}
 button{border:0;border-radius:12px;padding:13px 15px;font:700 15px inherit;cursor:pointer}.primary{background:var(--green);color:#082116;width:100%;margin-top:16px}.secondary{background:#26364d;color:white}.danger{background:#482a32;color:#ffc0c0;padding:8px 10px;font-size:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tabs{display:flex;gap:7px;margin:12px 0}.tabs button{flex:1;background:#1a293d;color:var(--muted);padding:10px 6px;font-size:13px}.tabs button.active{background:#314968;color:white}.entry{padding:14px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry-title{font-weight:750}.entry-sub{font-size:13px;color:var(--muted);margin-top:5px}.entry-money{font-weight:800;color:var(--green);white-space:nowrap}.empty{text-align:center;color:var(--muted);padding:25px 8px;font-size:14px}.small{font-size:12px;color:var(--muted);line-height:1.5}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tools button{flex:1;min-width:120px}.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+.quick-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick-buttons button{background:var(--green);color:#082116;padding:17px 10px;font-size:18px;font-weight:800}.quick-buttons button:active{transform:scale(.98)}
 </style>
 </head>
 <body>
 <main>
 <header class="top"><div><div class="brand">📱 PhoneWork</div><div class="sub">Журнал ремонтов и заработка</div></div><div class="pill">ТВОИ 40%</div></header>
 <section class="cards">
- <div class="card"><div class="label">Заработок сегодня</div><div class="num green" id="todayMoney">0 ₽</div></div>
- <div class="card"><div class="label">Ремонтов сегодня</div><div class="num" id="todayCount">0</div></div>
- <div class="card"><div class="label">Заработок за месяц</div><div class="num" id="monthMoney">0 ₽</div></div>
- <div class="card"><div class="label">Всего заработано</div><div class="num" id="allMoney">0 ₽</div></div>
+<div class="card"><div class="label">Заработок сегодня</div><div class="num green" id="todayMoney">0 ₽</div></div>
+<div class="card"><div class="label">Ремонтов сегодня</div><div class="num" id="todayCount">0</div></div>
+<div class="card"><div class="label">Заработок за месяц</div><div class="num" id="monthMoney">0 ₽</div></div>
+<div class="card"><div class="label">Всего заработано</div><div class="num" id="allMoney">0 ₽</div></div>
 </section>
+
+<div class="section">Добавить заработок за выход</div>
+<section class="panel">
+<div class="small" style="margin-bottom:12px">Нажми на сумму — она сразу добавится к общему заработку.</div>
+<div class="quick-buttons">
+<button type="button" id="add500">＋ 500 ₽</button>
+<button type="button" id="add1000">＋ 1000 ₽</button>
+</div>
+<div class="note" id="quickStatus" aria-live="polite"></div>
+</section>
+
 <div class="section">Добавить ремонт</div>
 <section class="panel">
- <form id="repairForm">
-  <label for="phone">Телефон / модель</label><input id="phone" placeholder="Например, Samsung Galaxy A52" maxlength="100" required>
-  <label for="job">Что делал</label><input id="job" placeholder="Например, замена дисплея" maxlength="160" required>
-  <label for="cost">Полная стоимость ремонта (₽)</label><input id="cost" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Например, 3000" required>
-  <div class="small" id="preview">Твои 40%: 0 ₽</div>
-  <button class="primary" type="submit">＋ Сохранить ремонт</button>
- </form>
+<form id="repairForm">
+<label for="phone">Телефон / модель</label><input id="phone" placeholder="Например, Samsung Galaxy A52" maxlength="100" required>
+<label for="job">Что делал</label><input id="job" placeholder="Например, замена дисплея" maxlength="160" required>
+<label for="cost">Полная стоимость ремонта (₽)</label><input id="cost" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="Например, 3000" required>
+<div class="small" id="preview">Твои 40%: 0 ₽</div>
+<button class="primary" type="submit">＋ Сохранить ремонт</button>
+</form>
 </section>
+
 <div class="section">История ремонтов</div>
 <div class="tabs">
- <button class="active" data-period="all">Все</button><button data-period="today">Сегодня</button><button data-period="week">7 дней</button><button data-period="month">Месяц</button>
+<button class="active" data-period="all">Все</button><button data-period="today">Сегодня</button><button data-period="week">7 дней</button><button data-period="month">Месяц</button>
 </div>
 <section class="panel" id="history"><div class="empty">Пока записей нет. Добавь первый ремонт выше.</div></section>
+
+<div class="section">Заработок за выход — история</div>
+<section class="panel" id="extraHistory"><div class="empty">Пока дополнительных начислений нет.</div></section>
+
 <div class="section">Резервная копия</div>
 <section class="panel">
- <div class="small">Записи хранятся на этом устройстве. Периодически сохраняй резервную копию, чтобы не потерять историю при очистке данных браузера или смене iPhone.</div>
- <div class="tools"><button class="secondary" id="exportBtn">Скачать копию</button><button class="secondary" id="importBtn">Восстановить копию</button><input id="importFile" type="file" accept="application/json" hidden></div>
- <div class="note">Автоматический день: новые записи относятся к текущей календарной дате. В полночь начинается новый день. Процент по умолчанию — 40%.</div>
+<div class="small">Записи хранятся на этом устройстве. Периодически сохраняй резервную копию, чтобы не потерять историю при очистке данных браузера или смене iPhone.</div>
+<div class="tools"><button class="secondary" id="exportBtn">Скачать копию</button><button class="secondary" id="importBtn">Восстановить копию</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<div class="note">Новые записи относятся к текущей календарной дате. В полночь начинается новый день. Процент по ремонтам — 40%.</div>
 </section>
 </main>
 <script>
-const KEY='phonework_records_v1';let records=[];let period='all';
+const KEY='phonework_records_v1';
+const EXTRA_KEY='phonework_extra_earnings_v1';
+let records=[],extraEarnings=[],period='all';
 const $=id=>document.getElementById(id);
 const rub=n=>new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}).format(n)+' ₽';
 const localDate=d=>{const x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
 const today=()=>localDate(new Date());
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');records=Array.isArray(x)?x:[]}catch{records=[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(records));render()}
+function load(){
+ try{const x=JSON.parse(localStorage.getItem(KEY)||'[]');records=Array.isArray(x)?x:[]}catch{records=[]}
+ try{const x=JSON.parse(localStorage.getItem(EXTRA_KEY)||'[]');extraEarnings=Array.isArray(x)?x:[]}catch{extraEarnings=[]}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(records));localStorage.setItem(EXTRA_KEY,JSON.stringify(extraEarnings));render()}
 function startOfWeek(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6);return localDate(d)}
 function filtered(){const t=today(),w=startOfWeek(),m=t.slice(0,7);return records.filter(r=>period==='today'?r.date===t:period==='week'?r.date>=w&&r.date<=t:period==='month'?r.date.startsWith(m):true).sort((a,b)=>b.created-a.created)}
 function render(){
- const t=today(),m=t.slice(0,7),day=records.filter(r=>r.date===t);
- $('todayMoney').textContent=rub(day.reduce((s,r)=>s+r.earned,0));
+ const t=today(),m=t.slice(0,7),day=records.filter(r=>r.date===t),extraDay=extraEarnings.filter(r=>r.date===t);
+ const totalForDay=day.reduce((s,r)=>s+r.earned,0)+extraDay.reduce((s,r)=>s+r.amount,0);
+ const totalForMonth=records.filter(r=>r.date.startsWith(m)).reduce((s,r)=>s+r.earned,0)+extraEarnings.filter(r=>r.date.startsWith(m)).reduce((s,r)=>s+r.amount,0);
+ const totalAll=records.reduce((s,r)=>s+r.earned,0)+extraEarnings.reduce((s,r)=>s+r.amount,0);
+ $('todayMoney').textContent=rub(totalForDay);
  $('todayCount').textContent=day.length;
- $('monthMoney').textContent=rub(records.filter(r=>r.date.startsWith(m)).reduce((s,r)=>s+r.earned,0));
- $('allMoney').textContent=rub(records.reduce((s,r)=>s+r.earned,0));
+ $('monthMoney').textContent=rub(totalForMonth);
+ $('allMoney').textContent=rub(totalAll);
  const list=filtered();
- $('history').innerHTML=list.length?list.map(r=>`<div class="entry"><div class="row"><div class="entry-title">${esc(r.phone)}</div><div class="entry-money">${rub(r.earned)}</div></div><div class="entry-sub">${esc(r.job)} · ${new Date(r.created).toLocaleDateString('ru-RU')}</div><div class="row" style="margin-top:8px"><div class="small">Стоимость: ${rub(r.cost)} · 40%</div><button class="danger" data-delete="${r.id}">Удалить</button></div></div>`).join(''):'<div class="empty">За этот период записей пока нет.</div>';
+ $('history').innerHTML=list.length?list.map(r=>`<div class="entry"><div class="row"><div class="entry-title">${esc(r.phone)}</div><div class="entry-money">${rub(r.earned)}</div></div><div class="entry-sub">${esc(r.job)} · ${new Date(r.created).toLocaleDateString('ru-RU')}</div><div class="row" style="margin-top:8px"><div class="small">Стоимость: ${rub(r.cost)} · 40%</div><button class="danger" data-delete-repair="${r.id}">Удалить</button></div></div>`).join(''):'<div class="empty">За этот период записей пока нет.</div>';
  document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b.dataset.period===period));
+ const extras=[...extraEarnings].sort((a,b)=>b.created-a.created);
+ $('extraHistory').innerHTML=extras.length?extras.map(r=>`<div class="entry"><div class="row"><div class="entry-title">Заработок за выход</div><div class="entry-money">${rub(r.amount)}</div></div><div class="row" style="margin-top:8px"><div class="entry-sub">${new Date(r.created).toLocaleString('ru-RU')}</div><button class="danger" data-delete-extra="${r.id}">Удалить</button></div></div>`).join(''):'<div class="empty">Пока дополнительных начислений нет.</div>';
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addExtra(amount){
+ extraEarnings.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),amount,date:today(),created:Date.now()});
+ localStorage.setItem(EXTRA_KEY,JSON.stringify(extraEarnings));
+ $('quickStatus').textContent=`Добавлено ${rub(amount)}.`;
+ render();
+}
+$('add500').addEventListener('click',()=>addExtra(500));
+$('add1000').addEventListener('click',()=>addExtra(1000));
 $('cost').addEventListener('input',()=>{$('preview').textContent='Твои 40%: '+rub((Number($('cost').value)||0)*.4)});
 $('repairForm').addEventListener('submit',e=>{e.preventDefault();const cost=Number($('cost').value);if(!(cost>0))return;records.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),phone:$('phone').value.trim(),job:$('job').value.trim(),cost,earned:Math.round(cost*.4*100)/100,date:today(),created:Date.now()});save();e.target.reset();$('preview').textContent='Твои 40%: 0 ₽'});
 document.querySelectorAll('[data-period]').forEach(b=>b.addEventListener('click',()=>{period=b.dataset.period;render()}));
-$('history').addEventListener('click',e=>{const b=e.target.closest('[data-delete]');if(!b)return;if(confirm('Удалить эту запись?')){records=records.filter(r=>r.id!==b.dataset.delete);save()}});
-$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'PhoneWork',version:1,records},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='phonework-backup.json';a.click();URL.revokeObjectURL(a.href)});
+$('history').addEventListener('click',e=>{const b=e.target.closest('[data-delete-repair]');if(!b)return;if(confirm('Удалить эту запись о ремонте?')){records=records.filter(r=>r.id!==b.dataset.deleteRepair);save()}});
+$('extraHistory').addEventListener('click',e=>{const b=e.target.closest('[data-delete-extra]');if(!b)return;if(confirm('Удалить это начисление?')){extraEarnings=extraEarnings.filter(r=>r.id!==b.dataset.deleteExtra);save()}});
+$('exportBtn').addEventListener('click',()=>{const blob=new Blob([JSON.stringify({app:'PhoneWork',version:2,records,extraEarnings},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='phonework-backup.json';a.click();URL.revokeObjectURL(a.href)});
 $('importBtn').addEventListener('click',()=>$('importFile').click());
-$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.records))throw Error();if(confirm('Заменить текущую историю данными из копии?')){records=data.records;save();alert('Копия восстановлена')}}catch{alert('Не удалось прочитать файл копии')}e.target.value=''});
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.records))throw Error();if(confirm('Заменить текущую историю данными из копии?')){records=data.records;extraEarnings=Array.isArray(data.extraEarnings)?data.extraEarnings:[];save();alert('Копия восстановлена')}}catch{alert('Не удалось прочитать файл копии')}e.target.value=''});
 load();render();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
